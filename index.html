@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Piano Coach</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body>
+<h1>Piano Coach</h1>
+<p class="sub">Falling notes, scales, chords and staff reading. Tap the keys, use your computer keyboard (A–L row), or plug in a MIDI keyboard.</p>
+<nav id="tabs"><button data-t="song" class="on">Songs</button><button data-t="scale">Scales</button><button data-t="chord">Chords</button><button data-t="read">Read notes</button></nav>
+
+<section id="song" class="p">
+<label>Song <select id="sg"></select></label>
+<label>Mode <select id="md"><option value="learn">Learn (waits for you)</option><option value="watch">Watch and listen</option></select></label>
+<label>Tempo <input type="range" id="bpm" min="40" max="200" value="100"><span id="bv">100</span></label>
+<label><input type="checkbox" id="lb" checked> Note names</label>
+<button class="go" id="go">Start</button>
+<span style="display:flex;gap:6px;flex:1 1 100%"><input type="text" id="cs" placeholder="Add your own: C4 D4 E4:2 F#4 …" style="flex:1"><button class="ghost" id="ca">Add song</button></span>
+</section>
+
+<section id="scale" class="p" hidden>
+<label>Key <select id="sr"></select></label>
+<label>Scale <select id="sc"></select></label>
+<button class="ghost" id="sh">Hear it</button><button class="go" id="sx">Restart</button>
+</section>
+
+<section id="chord" class="p" hidden>
+<label>Key <select id="cr"></select></label>
+<label>Practice <select id="cp"></select></label>
+<label>Chord type <select id="ct"></select></label>
+<button class="go" id="cx">Restart</button>
+</section>
+
+<section id="read" class="p" hidden>
+<button class="ghost" id="rh">Show hint</button><button class="go" id="rx">Restart</button>
+</section>
+
+<section id="midi" class="p">
+<button class="go" id="mc">Connect MIDI keyboard</button>
+<label>Input <select id="mi"><option value="">Not connected</option></select></label>
+<label>Octave shift <select id="mo"><option value="-2">-2</option><option value="-1">-1</option><option value="0" selected>0</option><option value="1">+1</option><option value="2">+2</option></select></label>
+<label><input type="checkbox" id="mu" checked> Mute app sound when I play</label>
+<label><input type="checkbox" id="mq"> Play Watch mode on my keyboard</label>
+<span id="ms" class="hint" style="flex:1 1 100%;margin:0">Plug the CT-S300 in with USB, switch it on, then press Connect. Notes outside C4–C6 fold into the on-screen range.</span>
+</section>
+<div id="top"><svg id="st" viewBox="0 0 220 130"></svg><div id="msg"></div></div>
+<canvas id="cv"></canvas>
+<div id="kb"></div>
+<p class="hint">Computer keys: A S D F G H J K L ; ’ are the white keys from middle C. W E T Y U O P are the black keys.</p>
+
+<script src="app.js"></script></body></html>
